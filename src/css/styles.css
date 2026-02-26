@@ -1,0 +1,299 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fuente principal */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    /* Sans-serif obligatoria */
+    background-color: #375a50;
+    /* Color fondo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background-color: #82a385;
+    /* Color card */
+    padding: 20px;
+    /* Espaciado interno */
+    border-radius: 12px;
+    /* Bordes redondeados */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    /* Sombra ligera */
+    text-align: center;
+    width: 300px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    /* Zoom level */
+}
+
+/* Imagen con transición */
+/* Imagen con transición y círculo */
+#pokemon-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background-color: azure;
+    border: 8px solid #ff4757;
+    border-radius: 60px;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+#pokemon-img:hover {
+    transform: scale(1.1);
+}
+
+/* Tipos Pokémon */
+.type {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin: 5px;
+}
+
+/* Botones */
+button {
+    background-color: #ff4757;
+    /* Color acento */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff6b81;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* --- ESTILO TIPO CARTA (MODAL) --- */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #f0f0f0;
+    /* Fondo claro tipo carta */
+    color: #333;
+    width: 380px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 8px solid #2c2c44;
+    /* Borde exterior grueso */
+}
+
+.close-modal {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Parte superior: Nombre y ID */
+#modal-name {
+    background-color: white;
+    padding: 10px;
+    margin: 0;
+    color: #00707b; /* Color azulado del header en la imagen */
+    text-align: left;
+    padding-left: 20px;
+    border-bottom: 2px solid #ddd;
+    font-size: 1.5rem;
+}
+
+/* Contenedor de Imagen y Stats Rápidos (Layout de la imagen) */
+.modal-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* 1 columna para stats coloridos, 1 para imagen */
+    gap: 10px;
+    padding: 15px;
+    background-color: white;
+}
+
+/* Bloques de colores laterales (Fuerza, Agilidad, etc) */
+.stat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-item {
+    border-radius: 8px;
+    padding: 5px;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+/* Colores basados en la imagen */
+.stat-red {
+    background-color: #d68a84;
+}
+
+.stat-green {
+    background-color: #6fb05b;
+}
+
+.stat-yellow {
+    background-color: #c4ae6b;
+}
+
+.stat-blue {
+    background-color: #79a1c9;
+}
+
+/* Estilo de la imagen central */
+#modal-img {
+    width: 100%;
+    background: #e6e6e6;
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Sección Gris (Altura, Peso, Habilidades) */
+.modal-info {
+    background-color: #777;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.info-grid {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Sección Inferior de Estadísticas (Lista negra) */
+.modal-stats {
+    background-color: #2c2c34;
+    color: white;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
+    text-align: left;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.modal-stats p {
+    border-bottom: 1px solid #444;
+    padding: 3px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.hidden {
+    display: none;
+}
+
+.type.normal {
+    background: #bdbdbd;
+    color: #000;
+}
+
+.type.electric {
+    background: #f7d02c;
+    color: #000;
+}
+
+.type.fire {
+    background: #ee8130;
+}
+
+.type.ground {
+    background: #833900;
+}
+
+.type.rock {
+    background: #e9d45f;
+    color: #000;
+}
+
+.type.water {
+    background: #6390f0;
+}
+
+.type.grass {
+    background: #7ac74c;
+}
+
+.type.bug {
+    background: #729f3f;
+}
+
+.type.flying {
+    background: #3dc7ef;
+}
+
+.type.ice {
+    background: #9be9ff;
+    color: #000;
+}
+
+.type.poison {
+    background: #9e0a72;
+}
+
+.type.fairy {
+    background: #ff87db;
+}
+
+.type.fighting {
+    background: #d33333;
+}
+
+.type.psychic {
+    background: #aa0080;
+}
+
+.type.steel {
+    background: #616161;
+}
+
+.type.ghost {
+    background: #313d70;
+}
+
+.type.dark {
+    background: #222222;
+}
+
+.type.dragon {
+    background: #3f23bb;
+}
