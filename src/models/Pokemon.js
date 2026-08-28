@@ -4,9 +4,10 @@ export default class Pokemon {
         this.name = name;
         this.types = types;
         this.sprite = sprite;
-        this.height = height;   // Nuevo 
-        this.weight = weight;   // Nuevo 
-        this.abilities = abilities; // Nuevo 
-        this.stats = stats;     // Nuevo 
+        this.height = height;
+        this.weight = weight;
+        this.abilities = abilities;
+        this.stats = stats;
+
     }
 }

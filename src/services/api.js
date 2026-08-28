@@ -6,27 +6,29 @@ export async function fetchPokemon(id) {
     try {
         const res = await fetch(API_URL + id);
         if (!res.ok) throw new Error("No se encontró el Pokémon");
+
         const data = await res.json();
 
+        // Extraer los tipos
         const types = data.types.map(t => t.type.name);
 
-        // Extraer nuevas variables para el reto
-        const height = data.height;
-        const weight = data.weight;
+        // Extraer las habilidades
         const abilities = data.abilities.map(a => a.ability.name);
+
+        // Extraer las estadísticas
         const stats = data.stats.map(s => ({
             stat: s.stat.name,
             base: s.base_stat
         }));
 
-        // Retornar la instancia con TODOS los datos
+        // Crear instancia de Pokemon
         return new Pokemon(
             data.id,
             data.name,
             types,
             data.sprites.other["official-artwork"].front_default,
-            height,
-            weight,
+            data.height / 10,
+            data.weight / 10,
             abilities,
             stats
         );

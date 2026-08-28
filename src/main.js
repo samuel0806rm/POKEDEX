@@ -1,28 +1,23 @@
-// main.js
 import { fetchPokemon } from "./services/api.js";
 import { showPokemon } from "./ui/ui.js";
 
-let current = 25; // Pikachu por defecto [cite: 627]
+let current = 25; // 25 es Pikachu
 
 async function loadPokemon(id) {
     const pokemon = await fetchPokemon(id);
-    if (pokemon) {
-        showPokemon(pokemon);
-    }
+    showPokemon(pokemon);
 }
 
-// Inicializar la aplicación
+// Inicial
 loadPokemon(current);
 
-// Eventos de navegación 
+// Navegación
 document.querySelector(".next").addEventListener("click", () => {
     current++;
     loadPokemon(current);
 });
 
 document.querySelector(".prev").addEventListener("click", () => {
-    if (current > 1) {
-        current--;
-        loadPokemon(current);
-    }
+    if (current > 1) current--;
+    loadPokemon(current);
 });
